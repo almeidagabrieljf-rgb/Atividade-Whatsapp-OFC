@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Segurança no WhatsApp</title>
+
+<style>
+
+body{
+    font-family: 'Times New Roman', Times, serif, sans-serif;
+    background: linear-gradient(135deg,#25D366,#075E54);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    background:white;
+    width:420px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    overflow:hidden;
+}
+
+.topo{
+    background:#075E54;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.pergunta{
+    padding:20px;
+}
+
+.chat{
+    background:#dcf8c6;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+.botoes{
+    display:flex;
+    justify-content:space-between;
+}
+
+button{
+    width:48%;
+    padding:12px;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.seguro{
+    background:#4CAF50;
+    color:white;
+}
+
+.golpe{
+    background:#f44336;
+    color:white;
+}
+
+button:hover{
+    opacity:0.85;
+}
+
+#resultado{
+    text-align:center;
+    font-weight:bold;
+    padding:10px;
+}
+
+#placar{
+    text-align:center;
+    padding:10px;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="topo">
+📱 Quiz Segurança no WhatsApp
+</div>
+
+<div class="pergunta">
+
+<div id="mensagem" class="chat"></div>
+
+<div class="botoes">
+<button class="seguro" onclick="responder('seguro')">Possível Mensagem Segura</button>
+<button class="golpe" onclick="responder('golpe')">Possível Golpe</button>
+</div>
+
+<div id="resultado"></div>
+
+</div>
+
+<div id="placar"></div>
+
+</div>
+
+<script>
+
+let perguntas = [
+
+{
+texto:"Oi mãe, troquei de número. Pode fazer um Pix pra mim agora?",
+resposta:"golpe"
+},
+
+{
+texto:"Seu banco bloqueou sua conta. Clique neste link para regularizar.",
+resposta:"golpe"
+},
+
+{
+texto:"Bom dia! Essa é a nova promoção do supermercado da cidade.",
+resposta:"seguro"
+},
+
+{
+texto:"Você ganhou um prêmio! Clique aqui para resgatar.",
+resposta:"golpe"
+},
+
+{
+texto:"Oi, sou do suporte do WhatsApp, precisamos do código que você recebeu.",
+resposta:"golpe"
+},
+
+{
+texto:"Confira as fotos do aniversário que enviei no grupo da família.",
+resposta:"seguro"
+},
+
+{
+texto:"Parabéns! Você foi selecionado para ganhar um celular novo.",
+resposta:"golpe"
+},
+
+{
+texto:"Esse é o novo número do João, salva aí.",
+resposta:"seguro"
+},
+
+{
+texto:"Promoção imperdível! iPhone por apenas R$ 300 hoje.",
+resposta:"golpe"
+},
+
+{
+texto:"Lembrete da consulta médica amanhã às 14h.",
+resposta:"seguro"
+}
+
+];
+
+let atual = 0;
+let pontos = 0;
+
+mostrarPergunta();
+
+function mostrarPergunta(){
+document.getElementById("mensagem").innerText = perguntas[atual].texto;
+document.getElementById("resultado").innerText = "";
+}
+
+function responder(resposta){
+
+let correta = perguntas[atual].resposta;
+
+if(resposta === correta){
+document.getElementById("resultado").innerHTML = "✅ Resposta correta!";
+pontos++;
+}else{
+document.getElementById("resultado").innerHTML = "❌ Resposta incorreta.";
+}
+
+atual++;
+
+setTimeout(()=>{
+
+if(atual < perguntas.length){
+mostrarPergunta();
+}else{
+document.getElementById("mensagem").innerHTML = "Quiz finalizado!";
+document.querySelector(".botoes").style.display="none";
+document.getElementById("placar").innerHTML = "🏆 Pontuação final: " + pontos + " / " + perguntas.length;
+}
+
+},1500)
+
+}
+
+</script>
+
+</body>
+</html>
